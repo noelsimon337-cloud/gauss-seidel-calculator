@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3×3 Gauss-Seidel Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">NUMERICAL METHODS</p>
+      <h1>3×3 Gauss-Seidel Calculator</h1>
+      <p class="subtitle">Solve a system of three linear equations using the Gauss-Seidel iterative method.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Coefficient Matrix (A)</h2>
+      <p class="hint">Enter the coefficients of your three equations.</p>
+      <div class="matrix" id="matrixA" aria-label="Coefficient matrix">
+        <input type="number" step="any" value="10" aria-label="A row 1 column 1">
+        <input type="number" step="any" value="1" aria-label="A row 1 column 2">
+        <input type="number" step="any" value="1" aria-label="A row 1 column 3">
+        <input type="number" step="any" value="2" aria-label="A row 2 column 1">
+        <input type="number" step="any" value="10" aria-label="A row 2 column 2">
+        <input type="number" step="any" value="1" aria-label="A row 2 column 3">
+        <input type="number" step="any" value="2" aria-label="A row 3 column 1">
+        <input type="number" step="any" value="2" aria-label="A row 3 column 2">
+        <input type="number" step="any" value="10" aria-label="A row 3 column 3">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Constant Vector (B)</h2>
+      <div class="vector" id="vectorB">
+        <label>b₁ <input type="number" step="any" value="12"></label>
+        <label>b₂ <input type="number" step="any" value="13"></label>
+        <label>b₃ <input type="number" step="any" value="14"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Initial Guess (X₀)</h2>
+      <div class="vector" id="initialX">
+        <label>x₁ <input type="number" step="any" value="0"></label>
+        <label>x₂ <input type="number" step="any" value="0"></label>
+        <label>x₃ <input type="number" step="any" value="0"></label>
+      </div>
+    </section>
+
+    <section class="panel settings">
+      <h2>4. Iteration Settings</h2>
+      <label>Tolerance <input id="tolerance" type="number" step="any" min="0.000000001" value="0.0001"></label>
+      <label>Maximum iterations <input id="maxIterations" type="number" min="1" max="10000" step="1" value="50"></label>
+    </section>
+
+    <button id="calculate">Calculate solution</button>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section class="panel results">
+      <h2>5. Iteration Console</h2>
+      <div class="table-wrap">
+        <table id="iterationTable">
+          <thead><tr><th>Iteration</th><th>x₁</th><th>x₂</th><th>x₃</th><th>Max error</th></tr></thead>
+          <tbody><tr><td colspan="5" class="empty">Enter your values and click Calculate solution.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel final">
+      <h2>Final Solution</h2>
+      <div id="solution" class="solution">Your results will appear here.</div>
+    </section>
+    <footer>Gauss-Seidel numerical solver · Educational use</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
